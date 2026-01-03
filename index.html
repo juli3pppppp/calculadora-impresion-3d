@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Cotización 3D</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f4f4f9;
+      color: #333;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+    input {
+      padding: 5px;
+      margin-left: 10px;
+      width: 120px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #27ae60;
+    }
+    .contenedor {
+      max-width: 400px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h2>Calculadora de Cotización 3D</h2>
+    
+    <label>Peso (g): <input id="peso" type="number"></label>
+    <label>Precio material ($/kg): <input id="precioMaterial" type="number"></label>
+    <label>Tiempo impresión (h): <input id="tiempo" type="number"></label>
+    <label>Costo hora ($/h): <input id="costoHora" type="number"></label>
+    <label>Mano de obra ($): <input id="manoObra" type="number"></label>
+    <label>Margen (%): <input id="margen" type="number" step="0.01"></label>
+    
+    <button onclick="calcular()">Calcular</button>
+    
+    <div class="resultado">Precio final: $<span id="resultado">0</span></div>
+  </div>
+
+  <script>
+    function calcular() {
+      let peso = parseFloat(document.getElementById("peso").value) || 0;
+      let precioMaterial = parseFloat(document.getElementById("precioMaterial").value) || 0;
+      let tiempo = parseFloat(document.getElementById("tiempo").value) || 0;
+      let costoHora = parseFloat(document.getElementById("costoHora").value) || 0;
+      let manoObra = parseFloat(document.getElementById("manoObra").value) || 0;
+      let margen = parseFloat(document.getElementById("margen").value) || 0;
+
+      let precioFinal = ((peso/1000 * precioMaterial) + (tiempo * costoHora) + manoObra) * (1 + margen);
+      document.getElementById("resultado").innerText = precioFinal.toFixed(2);
+    }
+  </script>
+</body>
+</html>
